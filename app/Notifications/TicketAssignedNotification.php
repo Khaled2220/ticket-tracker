@@ -2,9 +2,9 @@
 
 namespace App\Notifications;
 
+use App\Mail\TicketAssignedMail;
 use App\Models\Ticket;
 use Illuminate\Bus\Queueable;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class TicketAssignedNotification extends Notification
@@ -21,17 +21,9 @@ class TicketAssignedNotification extends Notification
         return ['database', 'mail'];
     }
 
-    public function toMail(object $notifiable): MailMessage
+    public function toMail(object $notifiable): TicketAssignedMail
     {
-        return (new MailMessage)
-            ->subject('New Ticket Assigned')
-            ->greeting('Hello ' . $notifiable->name)
-            ->line('A new ticket has been assigned to you.')
-            ->line('Ticket: ' . $this->ticket->title)
-            ->line('Priority: ' . $this->ticket->priority->value)
-            ->line('Due Date: ' . ($this->ticket->due_date?->format('Y-m-d') ?? 'Not specified'))
-            ->action('View Tickets', url('/tickets'))
-            ->line('Thank you for using Ticket Tracker.');
+        return new TicketAssignedMail($this->ticket, $notifiable);
     }
 
     public function toArray(object $notifiable): array

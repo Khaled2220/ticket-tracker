@@ -2,9 +2,9 @@
 
 namespace App\Notifications;
 
+use App\Mail\TicketCommentMail;
 use App\Models\Comment;
 use Illuminate\Bus\Queueable;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class TicketCommentNotification extends Notification
@@ -21,17 +21,10 @@ class TicketCommentNotification extends Notification
         return ['database', 'mail'];
     }
 
-    public function toMail(object $notifiable): MailMessage
+    public function toMail(object $notifiable): TicketCommentMail
     {
-        return (new MailMessage)
-            ->subject('New Ticket Comment')
-            ->greeting('Hello ' . $notifiable->name)
-            ->line('A new comment was added to a ticket you are involved in.')
-            ->line('Ticket: ' . $this->comment->ticket->title)
-            ->line('Comment: ' . $this->comment->body)
-            ->action('View Tickets', url('/tickets'))
-            ->line('Thank you for using Ticket Tracker.');
-    }
+        return new TicketCommentMail($this->comment, $notifiable);
+    }    
 
     public function toArray(object $notifiable): array
     {
