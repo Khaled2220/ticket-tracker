@@ -1,3 +1,16 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@layer components {
+    .btn-save {
+        @apply bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded;
+    }
+
+    .btn-delete {
+        @apply bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded;
+    }
+
+    .btn-edit {
+        @apply bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-4 py-2 rounded;
+    }
+}

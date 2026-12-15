@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StoreUserRequest;
+use App\Http\Requests\UpdateUserRequest;
+use App\Models\User;
+use App\Services\UserService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
+
+class UserController extends Controller
+{
+    public function __construct(private UserService $userService)
+    {
+        //
+    }
+
+    public function index(): View
+    {
+        $users = $this->userService->getAll();
+
+        return view('users.index', compact('users'));
+    }
+
+    public function store(StoreUserRequest $request): RedirectResponse
+    {
+        $this->userService->create($request->validated());
+
+        return redirect()->route('users.index')
+            ->with('success', 'User created successfully.');
+    }
+
+    public function update(UpdateUserRequest $request, User $user): RedirectResponse
+    {
+        $this->userService->update($user, $request->validated());
+
+        return redirect()->route('users.index')
+            ->with('success', 'User updated successfully.');
+    }
+
+    public function destroy(User $user): RedirectResponse
+    {
+        $this->userService->delete($user);
+
+        return redirect()->route('users.index')
+            ->with('success', 'User deleted successfully.');
+    }
+}

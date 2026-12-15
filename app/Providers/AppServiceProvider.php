@@ -2,6 +2,15 @@
 
 namespace App\Providers;
 
+use App\Models\Comment;
+use App\Models\User;
+use App\Models\Ticket;
+use App\Models\Project;
+use App\Policies\CommentPolicy;
+use App\Policies\UserPolicy;
+use App\Policies\TicketPolicy;
+use App\Policies\ProjectPolicy;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +28,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Gate::policy(Project::class, ProjectPolicy::class);
+        Gate::policy(Ticket::class, TicketPolicy::class);
+        Gate::policy(User::class, UserPolicy::class);
+        Gate::policy(Comment::class, CommentPolicy::class);
     }
 }

@@ -1,0 +1,56 @@
+[90m= [39m[34;4mApp\Models\Project[39;24m {#8227
+    [34mid[39m: [35m1[39m,
+    [34mname[39m: [32m"[39m[32mTicket Tracker[39m[32m"[39m,
+    [34mdescription[39m: [32m"[39m[32mMain project for tracking and managing tickets[39m[32m"[39m,
+    [34mcreated_at[39m: [32m"[39m[32m2026-12-09 10:57:44[39m[32m"[39m,
+    [34mupdated_at[39m: [32m"[39m[32m2026-12-09 13:54:01[39m[32m"[39m,
+    [34musers[39m: [34;4mIlluminate\Database\Eloquent\Collection[39;24m {#8263
+      [34mall[39m: [
+        [34;4mApp\Models\User[39;24m {#8707
+          [34mid[39m: [35m2[39m,
+          [34mname[39m: [32m"[39m[32mManager33[39m[32m"[39m,
+          [34memail[39m: [32m"[39m[32mmanager33@test.com[39m[32m"[39m,
+          [34memail_verified_at[39m: [36mnull[39m,
+          #[33mpassword[39m: [32m"[39m\$[32m2y[39m\$[32m12[39m\$[32muhDthwo4OSmOZAwNcezY8uiCt0H.Vrp2ovE.3YJa6dga0MYsXH9Ju[39m[32m"[39m,
+          [34mrole[39m: [32m"[39m[32mmanager[39m[32m"[39m,
+          #[33mremember_token[39m: [36mnull[39m,
+          [34mcreated_at[39m: [32m"[39m[32m2026-12-09 14:27:42[39m[32m"[39m,
+          [34mupdated_at[39m: [32m"[39m[32m2026-12-09 14:27:42[39m[32m"[39m,
+          [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8709
+            [34mproject_id[39m: [35m1[39m,
+            [34muser_id[39m: [35m2[39m,
+          },
+        },
+        [34;4mApp\Models\User[39;24m {#8705
+          [34mid[39m: [35m3[39m,
+          [34mname[39m: [32m"[39m[32mUser11[39m[32m"[39m,
+          [34memail[39m: [32m"[39m[32muser1133@test.com[39m[32m"[39m,
+          [34memail_verified_at[39m: [36mnull[39m,
+          #[33mpassword[39m: [32m"[39m\$[32m2y[39m\$[32m12[39m\$[32m.K8.iLDKTpbYdqZD9r8Cl.LpYUbenBobEyg4GfUgFcRtnAmvbajpK[39m[32m"[39m,
+          [34mrole[39m: [32m"[39m[32muser[39m[32m"[39m,
+          #[33mremember_token[39m: [36mnull[39m,
+          [34mcreated_at[39m: [32m"[39m[32m2026-12-09 14:28:29[39m[32m"[39m,
+          [34mupdated_at[39m: [32m"[39m[32m2026-12-09 14:28:29[39m[32m"[39m,
+          [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8251
+            [34mproject_id[39m: [35m1[39m,
+            [34muser_id[39m: [35m3[39m,
+          },
+        },
+        [34;4mApp\Models\User[39;24m {#8704
+          [34mid[39m: [35m5[39m,
+          [34mname[39m: [32m"[39m[32mUser[39m[32m"[39m,
+          [34memail[39m: [32m"[39m[32muser@example.com[39m[32m"[39m,
+          [34memail_verified_at[39m: [36mnull[39m,
+          #[33mpassword[39m: [32m"[39m\$[32m2y[39m\$[32m12[39m\$[32mJIvMOBg8wWgfesadOGoq2Om.JlrW0ptfYtwR2GoqkolcACosBqzJ6[39m[32m"[39m,
+          [34mrole[39m: [32m"[39m[32muser[39m[32m"[39m,
+          #[33mremember_token[39m: [36mnull[39m,
+          [34mcreated_at[39m: [32m"[39m[32m2026-12-13 15:28:43[39m[32m"[39m,
+          [34mupdated_at[39m: [32m"[39m[32m2026-12-13 15:28:43[39m[32m"[39m,
+          [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8253
+            [34mproject_id[39m: [35m1[39m,
+            [34muser_id[39m: [35m5[39m,
+          },
+        },
+      ],
+    },
+  }
