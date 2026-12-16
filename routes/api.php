@@ -22,13 +22,14 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/tickets', [TicketController::class, 'store']);
 
-    Route::get('/tickets/{ticket}', [TicketController::class, 'show']);
+    Route::get('/tickets/{ticket}', [TicketController::class, 'show'])
+        ->middleware('can:view,ticket');
 
     Route::put('/tickets/{ticket}', [TicketController::class, 'update']);
 
     Route::patch('/tickets/{ticket}/status', [TicketController::class, 'updateStatus']);
 
     Route::get('/tickets/{ticket}/comments', [CommentController::class, 'index']);
-    
+
     Route::post('/tickets/{ticket}/comments', [CommentController::class, 'store']);
 });

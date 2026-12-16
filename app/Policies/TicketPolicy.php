@@ -31,7 +31,10 @@ class TicketPolicy
      */
     public function create(User $user, ?int $projectId = null): bool
     {
-        return $user->isAdmin() || ($user->isManager() && $user->projects()->exists());
+        return $user->isAdmin() || ( $user->isManager() && ( 
+            $projectId === null ? $user->projects()->exists()
+                : $user->projects()->whereKey($projectId)->exists())
+        );
     }
 
     /**
