@@ -84,7 +84,7 @@
                                                 @method('DELETE')
 
                                                 <button type="submit" class="btn-delete">
-                                                    Remove
+                                                    Delete
                                                 </button>
                                             </form>
                                         @endcan
@@ -101,11 +101,9 @@
                     </table>
                 </div>
             </div>
-
-            <a href="{{ route('projects.index') }}" class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-md">
+            <a href="{{ route('projects.index') }}" class="inline-block bg-[#000080] hover:bg-[#000066] text-white px-4 py-2 rounded-md">
                 Back to Projects
             </a>
-
         </div>
     </div>
 

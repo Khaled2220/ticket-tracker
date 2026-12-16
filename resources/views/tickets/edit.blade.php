@@ -23,15 +23,11 @@
 
                     @include('tickets.form-fields')
 
-                    <button type="submit">Save Changes</button>
+                    <button type="submit" class="btn-save">Save Changes</button>
 
-                    <a href="{{ route('tickets.index') }}">Cancel</a>
+                    <a href="{{ route('tickets.index') }} "class="inline-block bg-[#000080] hover:bg-[#000066] text-white px-4 py-2 rounded-md">Cancel</a>
                 </form>
             </div>
-
-            <a href="{{ route('tickets.index') }}" class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-md">
-                Back to Tickets
-            </a>
         </div>
     </div>
 

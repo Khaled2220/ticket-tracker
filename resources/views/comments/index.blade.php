@@ -71,11 +71,11 @@
                             </div>
 
                             @can('delete', $comment)
-                                <form method="POST" action="{{ route('comments.destroy', $comment) }}" onsubmit="return confirm('Are you sure you want to delete this comment?')">
+                                <form method="POST" action="{{ route('comments.destroy', $comment) }}">
                                     @csrf
                                     @method('DELETE')
 
-                                    <button type="submit" class="text-red-600 hover:text-red-800">
+                                    <button type="submit" onclick="return confirm('Are you sure you want to delete this comment?')" class="btn-delete  hover:text-red-800">
                                         Delete
                                     </button>
                                 </form>
@@ -88,12 +88,12 @@
             </div>
 
             <div class="mt-6">
-                <a href="{{ route('tickets.index') }}" class="text-gray-700 hover:underline">
+                <a href="{{ route('tickets.index') }}" class="inline-block bg-[#000080] hover:bg-[#000066] text-white px-4 py-2 rounded-md">
                     Back to Tickets
-                </a>
+            </a>
             </div>
 
         </div>
-    </div>
+    </div> 
 
 @endsection
