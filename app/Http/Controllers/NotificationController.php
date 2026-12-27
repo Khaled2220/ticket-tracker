@@ -23,7 +23,7 @@ class NotificationController extends Controller
 
     public function markAsRead(Request $request, string $notificationId): RedirectResponse
     {
-        $this->notificationService->markAsRead($request, $notificationId);
+        $this->notificationService->markAsRead($request->user(), $notificationId);
 
         return back();
     }
