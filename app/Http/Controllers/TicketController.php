@@ -11,6 +11,7 @@ use App\Http\Requests\UpdateTicketStatusRequest;
 use App\Models\Ticket;
 use App\Services\TicketService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class TicketController extends Controller
@@ -22,18 +23,16 @@ class TicketController extends Controller
 
     public function index(IndexTicketRequest $request): View
     {
-        $user = $request->user();
+        $tickets = $this->ticketService->getVisibleTo($request, $request->validated());
 
-        $tickets = $this->ticketService->getVisibleTo($user, $request->validated());
-
-        $projects = $this->projectService->getForTicketForm($user);
+        $projects = $this->projectService->getForTicketForm($request);
 
         return view('tickets.index', compact('tickets', 'projects'));
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
-        $projects = $this->projectService->getForTicketForm(auth()->user());
+        $projects = $this->projectService->getForTicketForm($request);
 
         return view('tickets.create', compact('projects'));
     }
@@ -45,7 +44,7 @@ class TicketController extends Controller
 
     public function store(StoreTicketRequest $request): RedirectResponse
     {
-        $this->ticketService->create($request->user(), $request->validated());
+        $this->ticketService->create($request, $request->validated());
 
         return redirect()->route('tickets.index')
             ->with('success', 'Ticket created successfully.');
@@ -61,7 +60,7 @@ class TicketController extends Controller
 
     public function updateStatus(UpdateTicketStatusRequest $request, Ticket $ticket): RedirectResponse
     {
-        $this->ticketService->updateStatus($ticket,$request->validated());
+        $this->ticketService->updateStatus($ticket, $request->validated());
 
         return redirect()->route('tickets.index')
             ->with('success', 'Ticket status updated successfully.');
@@ -74,4 +73,14 @@ class TicketController extends Controller
         return redirect()->route('tickets.index')
             ->with('success', 'Ticket deleted successfully.');
     }
+
+    public function myTickets(IndexTicketRequest $request): View
+    {
+        $tickets = $this->ticketService->getMyTickets($request, $request->validated());
+
+        $projects = $this->projectService->getForTicketForm($request);
+
+        return view('tickets.index', compact('tickets', 'projects'));
+    }
 }
+

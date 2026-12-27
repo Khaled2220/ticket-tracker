@@ -7,6 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class ProfileDeletionRequest extends FormRequest
 {
+    protected $errorBag = 'userDeletion';
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -22,8 +23,6 @@ class ProfileDeletionRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            'password' => ['required', 'current_password'],
-        ];
+        return ['password' => ['required', 'current_password'],];
     }
 }

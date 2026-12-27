@@ -40,6 +40,7 @@ class TicketCommentMail extends Mailable
     {
         return new Content(
             view: 'emails.ticket-comment',
+            
             with: [
                 'comment' => $this->comment,
                 'ticket' => $this->comment->ticket,

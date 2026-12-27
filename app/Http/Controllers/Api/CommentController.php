@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Requests\DestroyCommentRequest;
+use Illuminate\Http\JsonResponse;
+use App\Models\Comment;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\IndexCommentRequest;
 use App\Http\Requests\StoreCommentRequest;
@@ -26,8 +29,15 @@ class CommentController extends Controller
 
     public function store(StoreCommentRequest $request, Ticket $ticket): CommentResource
     {
-        $comment = $this->commentService->create($ticket,$request->user(),$request->validated());
+        $comment = $this->commentService->create($ticket,$request,$request->validated());
 
         return new CommentResource($comment);
+    }
+
+    public function destroy(DestroyCommentRequest $request, Comment $comment): JsonResponse
+    {
+        $this->commentService->delete($comment);
+
+        return response()->json(['message' => 'Comment deleted successfully.',]);
     }
 }

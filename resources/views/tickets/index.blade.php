@@ -1,157 +1,246 @@
 @extends('layouts.app')
 
-@section('title', 'Tickets')
+@section('title', request()->routeIs('tickets.my') ? 'My Tickets' : 'Tickets')
 
 @section('content')
 
-    <div class="bg-white shadow">
-        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Tickets
-            </h2>
-        </div>
-    </div>
+    <div class="container-fluid">
+        @include('components.alert-success')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+        <div class="card shadow-sm border-0 mb-4">
 
-            @include('components.alert-success')
+            <div class="card-body p-4">
 
-            <div class="bg-white p-6 rounded shadow mb-6">
-                <h3 class="text-lg font-semibold mb-4">Filter Tickets</h3>
+                <h3 class="h5 fw-semibold mb-4">Filter Tickets</h3>
 
-                <form method="GET" action="{{ route('tickets.index') }}" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <select name="project" class="border-gray-300 rounded-md">
-                        <option value="">All Projects</option>
+                <form method="GET" action="{{ request()->routeIs('tickets.my') ? route('tickets.my') : route('tickets.index') }}">
 
-                        @foreach ($projects as $project)
-                            <option value="{{ $project->id }}" @selected(request('project') == $project->id)>
-                                {{ $project->name }}
-                            </option>
-                        @endforeach
-                    </select>
+                    <div class="row g-3">
 
-                    <select name="status" class="border-gray-300 rounded-md">
-                        <option value="">All Statuses</option>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <select name="project" class="form-select">
+                                <option value="">All Projects</option>
 
-                        @foreach (App\Enums\TicketStatus::cases() as $status)
-                            <option value="{{ $status->value }}" @selected(request('status') == $status->value)>
-                                {{ ucfirst(str_replace('_', ' ', $status->value)) }}
-                            </option>
-                        @endforeach
-                    </select>
+                                @foreach ($projects as $project)
+                                    <option value="{{ $project->id }}" @selected(request('project') == $project->id)>
+                                        {{ $project->name }}
+                                    </option>
+                                @endforeach
 
-                    <select name="priority" class="border-gray-300 rounded-md">
-                        <option value="">All Priorities</option>
+                            </select>
+                        </div>
 
-                        @foreach (App\Enums\TicketPriority::cases() as $priority)
-                            <option value="{{ $priority->value }}" @selected(request('priority') == $priority->value)>
-                                {{ ucfirst($priority->value) }}
-                            </option>
-                        @endforeach
-                    </select>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <select name="status" class="form-select">
+                                <option value="">All Statuses</option>
 
-                    <input type="number" name="assignee" value="{{ request('assignee') }}" placeholder="Assignee ID" class="border-gray-300 rounded-md">
+                                @foreach (App\Enums\TicketStatus::cases() as $status)
+                                    <option value="{{ $status->value }}" @selected(request('status') == $status->value)>
+                                        {{ ucfirst(str_replace('_', ' ', $status->value)) }}
+                                    </option>
+                                @endforeach
 
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Search by title" class="border-gray-300 rounded-md">
+                            </select>
+                        </div>
 
-                    <button type="submit" class="bg-gray-800 hover:bg-gray-900 text-white px-4 py-2 rounded">
-                        Apply Filters
-                    </button>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <select name="priority" class="form-select">
+                                <option value="">All Priorities</option>
+
+                                @foreach (App\Enums\TicketPriority::cases() as $priority)
+                                    <option value="{{ $priority->value }}" @selected(request('priority') == $priority->value)>
+                                        {{ ucfirst($priority->value) }}
+                                    </option>
+                                @endforeach
+
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <input type="number" name="assignee" value="{{ request('assignee') }}" placeholder="Assignee ID" class="form-control">
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <input type="text"  name="search" value="{{ request('search') }}" placeholder="Search by title" class="form-control">
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <button type="submit" class="btn-save w-100">
+                                Apply Filters
+                            </button>
+                        </div>
+
+                    </div>
                 </form>
             </div>
+        </div>
 
-            <div class="bg-white rounded shadow">
-                <div class="p-6">
+        <div class="card shadow-sm border-0">
 
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="text-lg font-semibold">Tickets List</h3>
+            <div class="card-body p-4">
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+                    <h3 class="h5 fw-semibold mb-0">
+                        {{ request()->routeIs('tickets.my') ? 'My Tickets List' : 'Tickets List' }}
+                    </h3>
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                        @if (request()->routeIs('tickets.my'))
+
+                            <a href="{{ route('tickets.index') }}" class="btn-edit text-decoration-none">
+                                All Tickets
+                            </a>
+
+                        @else
+                            <a href="{{ route('tickets.my') }}" class="btn-edit text-decoration-none">
+                                My Tickets
+                            </a>
+
+                        @endif
 
                         @can('create', App\Models\Ticket::class)
-                            <a href="{{ route('tickets.create') }}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
+                            <a href="{{ route('tickets.create') }}" class="btn-save text-decoration-none">
                                 Create Ticket
                             </a>
                         @endcan
-                    </div>
 
-                    @forelse ($tickets as $ticket)
-                        <div class="border-b py-5 last:border-0">
-                            <div class="flex flex-col md:flex-row md:justify-between gap-4">
-                                <div>
-                                    <h4 class="font-semibold text-lg">{{ $ticket->title }}</h4>
-                                    <p class="text-gray-600">{{ $ticket->description }}</p>
-
-                                    <div class="text-sm text-gray-500 mt-2 space-y-1">
-                                        <p>Project: {{ $ticket->project->name }}</p>
-                                        <p>Created by: {{ $ticket->creator->name }}</p>
-                                        <p>Assigned to: {{ $ticket->assignee?->name ?? 'Unassigned' }}</p>
-                                        <p>Category: {{ $ticket->category->value }}</p>
-                                        <p>Priority: {{ $ticket->priority->value }}</p>
-                                        <p>Status: {{ str_replace('_', ' ', $ticket->status->value) }}</p>
-                                        <p>Due date: {{ $ticket->due_date?->toDateString() ?? 'Not set' }}</p>
-                                    </div>
-                                </div>
-
-                                <div class="flex flex-wrap gap-2 items-start">
-                                    @can('update', $ticket)
-                                        @if ($ticket->status !== App\Enums\TicketStatus::CLOSED)
-                                            <a href="{{ route('tickets.edit', $ticket) }}" class="bg-yellow-400 text-gray-900 px-3 py-2 rounded">
-                                                Edit
-                                            </a>
-                                        @endif
-                                    @endcan
-
-                                    <a href="{{ route('comments.index', $ticket) }}" class="bg-gray-700 text-white px-3 py-2 rounded">
-                                        Comments
-                                    </a>
-
-                                    @can('delete', $ticket)
-                                        <form method="POST" action="{{ route('tickets.destroy', $ticket) }}" onsubmit="return confirm('Are you sure you want to delete this ticket?')">
-                                            @csrf
-                                            @method('DELETE')
-
-                                            <button class="bg-red-600 text-white px-3 py-2 rounded">
-                                                Delete
-                                            </button>
-                                        </form>
-                                    @endcan
-                                </div>
-                            </div>
-
-                            @can('updateStatus', $ticket)
-                                <form method="POST" action="{{ route('tickets.updateStatus', $ticket) }}" class="mt-4 flex flex-wrap gap-2 items-center">
-                                    @csrf
-                                    @method('PATCH')
-
-                                    <select name="status" class="border-gray-300 rounded-md">
-                                        @if ($ticket->status === App\Enums\TicketStatus::CLOSED)
-                                            <option value="{{ App\Enums\TicketStatus::OPEN->value }}">Open</option>
-                                        
-                                        @else
-                                            @foreach (App\Enums\TicketStatus::cases() as $status)
-                                                <option value="{{ $status->value }}" @selected($ticket->status === $status)>
-                                                    {{ ucfirst(str_replace('_', ' ', $status->value)) }}
-                                                </option>
-                                            @endforeach
-                                        @endif
-                                    </select>
-
-                                    <button type="submit" class="bg-green-600 text-white px-3 py-2 rounded">
-                                        Update Status
-                                    </button>
-                                </form>
-                            @endcan
-                        </div>
-                    @empty
-                        <p class="text-gray-500">No tickets found.</p>
-                    @endforelse
-
-                    <div class="mt-6">
-                        {{ $tickets->links() }}
                     </div>
                 </div>
-            </div>
 
+                @forelse ($tickets as $ticket)
+
+                    <div class="border-bottom py-4">
+
+                        <div class="d-flex flex-column flex-lg-row justify-content-between gap-3">
+
+                            <div class="flex-grow-1">
+
+                                <h4 class="h5 fw-semibold">
+                                    {{ $ticket->title }}
+                                </h4>
+
+                                <p class="text-secondary">
+                                    {{ $ticket->description }}
+                                </p>
+
+                                <div class="small text-secondary">
+
+                                    <p class="mb-1">
+                                        Project: {{ $ticket->project->name }}
+                                    </p>
+
+                                    <p class="mb-1">
+                                        Created by: {{ $ticket->creator->name }}
+                                    </p>
+
+                                    <p class="mb-1">
+                                        Assigned to: {{ $ticket->assignee?->name ?? 'Unassigned' }}
+                                    </p>
+
+                                    <p class="mb-1">
+                                        Category: {{ $ticket->category->value }}
+                                    </p>
+
+                                    <p class="mb-1">
+                                        Priority: {{ $ticket->priority->value }}
+                                    </p>
+
+                                    <p class="mb-1">
+                                        Status: {{ str_replace('_', ' ', $ticket->status->value) }}
+                                    </p>
+
+                                    <p class="mb-0">
+                                        Due date: {{ $ticket->due_date?->toDateString() ?? 'Not set' }}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-2 align-items-start">
+
+                                @can('update', $ticket)
+                                    @if ($ticket->status !== App\Enums\TicketStatus::CLOSED)
+                                        <a href="{{ route('tickets.edit', $ticket) }}" class="btn-edit text-decoration-none">
+                                            Edit
+                                        </a>
+                                    @endif
+                                @endcan
+
+                                @can('view', $ticket)
+                                    <a href="{{ route('comments.index', $ticket) }}" class="btn btn-secondary">
+                                        Comments
+                                    </a>
+                                @endcan
+
+                                @can('delete', $ticket)
+                                    <form method="POST" action="{{ route('tickets.destroy', $ticket) }}" onsubmit="return confirm('Are you sure you want to delete this ticket?')">
+
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit" class="btn-delete">
+                                            Delete
+                                        </button>
+
+                                    </form>
+                                @endcan
+
+                            </div>
+                        </div>
+
+                        @can('updateStatus', $ticket)
+
+                            <form method="POST" action="{{ route('tickets.updateStatus', $ticket) }}" class="d-flex flex-wrap gap-2 align-items-center mt-4">
+
+                                @csrf
+                                @method('PATCH')
+
+                                <select name="status" class="form-select w-auto">
+
+                                    @if ($ticket->status === App\Enums\TicketStatus::CLOSED)
+
+                                        <option value="{{ App\Enums\TicketStatus::OPEN->value }}">
+                                            Open
+                                        </option>
+
+                                    @else
+
+                                        @foreach (App\Enums\TicketStatus::cases() as $status)
+                                            <option value="{{ $status->value }}" @selected($ticket->status === $status)>
+                                                {{ ucfirst(str_replace('_', ' ', $status->value)) }}
+                                            </option>
+                                        @endforeach
+
+                                    @endif
+
+                                </select>
+
+                                <button type="submit" class="btn-save">
+                                    Update Status
+                                </button>
+
+                            </form>
+
+                        @endcan
+
+                    </div>
+
+                @empty
+
+                    <div class="alert alert-secondary mb-0">
+                        No tickets found.
+                    </div>
+
+                @endforelse
+
+                <div class="mt-4">
+                    {{ $tickets->links() }}
+                </div>
+
+            </div>
         </div>
     </div>
 

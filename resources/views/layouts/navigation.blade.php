@@ -1,43 +1,55 @@
-<nav class="bg-white border-b border-gray-100">
-    <div class="w-full px-4">
-        <div class="flex justify-between items-center h-16">
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+    <div class="container-fluid">
 
-            <div class="hidden sm:flex items-center gap-6">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-                <x-nav-link :href="route('projects.index')" :active="request()->routeIs('projects.*')">
-                    Projects
-                </x-nav-link>
+        <div class="collapse navbar-collapse" id="mainNavbar">
 
-                <x-nav-link :href="route('tickets.index')" :active="request()->routeIs('tickets.*')">
-                    Tickets
-                </x-nav-link>
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
-                <x-nav-link :href="route('notifications.index')" :active="request()->routeIs('notifications.*')">
-                    My Notifications
-                </x-nav-link>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('projects.*') ? 'active' : '' }}" href="{{ route('projects.index') }}">
+                        Projects
+                    </a>
+                </li>
 
-                <x-nav-link :href="route('profile.edit')" :active="request()->routeIs('profile.*')">
-                    My Profile
-                </x-nav-link>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('tickets.*') ? 'active' : '' }}" href="{{ route('tickets.index') }}">
+                        Tickets
+                    </a>
+                </li>
 
-                @can ('viewAny' , App\Models\User::class)
-                    <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
-                        Users Management
-                    </x-nav-link>
-                @endcan    
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('notifications.*') ? 'active' : '' }}" href="{{ route('notifications.index') }}">
+                        My Notifications
+                    </a>
+                </li>
 
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}" href="{{ route('profile.edit') }}">
+                        My Profile
+                    </a>
+                </li>
 
-            </div>
+                @can('viewAny', App\Models\User::class)
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">
+                            Users Management
+                        </a>
+                    </li>
+                @endcan
 
-            <div class="hidden sm:flex items-center">
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
+            </ul>
 
-                    <button type="submit" class="text-gray-600 hover:text-red-600">
-                        Logout
-                    </button>
-                </form>
-            </div>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+
+                <button type="submit" class="btn btn-outline-danger btn-sm">
+                    Logout
+                </button>
+            </form>
 
         </div>
     </div>

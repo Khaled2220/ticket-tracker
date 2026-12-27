@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>New Ticket Assigned</title>
 </head>
+
 <body>
     <h2>Hello {{ $user->name }},</h2>
 

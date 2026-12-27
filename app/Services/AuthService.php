@@ -64,7 +64,9 @@ class AuthService
         if (! Auth::guard('web')->validate([
             'email' => $request->user()->email,
             'password' => $request->password,
-        ])) {
+        ])) 
+        
+        {
             throw ValidationException::withMessages([
                 'password' => __('auth.password'),
             ]);
@@ -74,11 +76,12 @@ class AuthService
     }
 
     public function sendVerificationNotification(User $user): void
-{
-    if (! $user->hasVerifiedEmail()) {
-        $user->sendEmailVerificationNotification();
+    {
+        if (! $user->hasVerifiedEmail()) {
+            $user->sendEmailVerificationNotification();
+        }
     }
-}
+
     public function isEmailVerified(User $user): bool
     {
          return $user->hasVerifiedEmail();
@@ -88,12 +91,12 @@ class AuthService
     {
             return Password::reset($data,
                 function (User $user) use ($data) {
-                $user->forceFill([
-                    'password' => $data['password'],
-                    'remember_token' => Str::random(60),
-                ])->save();
+                    $user->forceFill([
+                        'password' => $data['password'],
+                        'remember_token' => Str::random(60),
+                    ])->save();
 
-            event(new PasswordReset($user));
+                event(new PasswordReset($user));
             }
         );
     }
@@ -101,9 +104,9 @@ class AuthService
     public function updatePassword(User $user, array $data): void
     {
         $user->update(['password' => $data['password'],]);
-     }
+    }
 
-     public function sendPasswordResetLink(array $data): string
+    public function sendPasswordResetLink(array $data): string
     {
         return Password::sendResetLink($data);
     }

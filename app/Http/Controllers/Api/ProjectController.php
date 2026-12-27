@@ -17,7 +17,7 @@ class ProjectController extends Controller
 
     public function index(Request $request): AnonymousResourceCollection
     {
-        $projects = $this->projectService->getVisibleTo($request->user());
+        $projects = $this->projectService->getVisibleTo($request);
 
         return ProjectResource::collection($projects);
     }

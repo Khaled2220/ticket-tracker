@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Requests\DestroyTicketRequest;
+use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\IndexTicketRequest;
 use App\Http\Requests\StoreTicketRequest;
@@ -21,7 +23,7 @@ class TicketController extends Controller
 
     public function index(IndexTicketRequest $request): AnonymousResourceCollection
     {
-        $tickets = $this->ticketService->getVisibleTo($request->user(),$request->validated());
+        $tickets = $this->ticketService->getVisibleTo($request,$request->validated());
 
         return TicketResource::collection($tickets);
     }
@@ -33,7 +35,7 @@ class TicketController extends Controller
 
     public function store(StoreTicketRequest $request): TicketResource
     {
-        $ticket = $this->ticketService->create($request->user(),$request->validated());
+        $ticket = $this->ticketService->create($request,$request->validated());
 
         return new TicketResource($ticket);
     }
@@ -51,4 +53,12 @@ class TicketController extends Controller
 
         return new TicketResource($ticket);
     }
+
+    public function destroy(DestroyTicketRequest $request, Ticket $ticket): JsonResponse
+    {
+        $this->ticketService->delete($ticket);
+
+        return response()->json(['message' => 'Ticket deleted successfully.',]);
+    }
 }
+ 

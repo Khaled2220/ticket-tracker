@@ -39,6 +39,7 @@ class TicketAssignedMail extends Mailable
     {
         return new Content(
             view: 'emails.ticket-assigned',
+            
             with: [
                 'ticket' => $this->ticket,
                 'user' => $this->user,

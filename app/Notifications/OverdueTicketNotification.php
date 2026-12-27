@@ -6,7 +6,7 @@ use App\Models\Ticket;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 
-class OverdueTicketNotification extends Notification
+class OverdueTicketNotification extends Notification 
 {
     use Queueable;
 

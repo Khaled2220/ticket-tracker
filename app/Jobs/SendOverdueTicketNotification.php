@@ -29,9 +29,10 @@ class SendOverdueTicketNotification implements ShouldQueue
     {
         $ticket = $this->ticket;
 
-        if ( ! $ticket->due_date || ! $ticket->due_date->isBefore(today()) ||
-            in_array($ticket->status, [TicketStatus::RESOLVED,TicketStatus::CLOSED,])
+        if ( 
+            ! $ticket->due_date || ! $ticket->due_date->isBefore(today()) || in_array($ticket->status, [TicketStatus::RESOLVED,TicketStatus::CLOSED,])
         )
+        
         {
             return ;
         }
@@ -40,7 +41,7 @@ class SendOverdueTicketNotification implements ShouldQueue
 
         $recipients = collect();
 
-         if ($ticket->assignee) {
+        if ($ticket->assignee) {
             $recipients->push($ticket->assignee);
         }
 

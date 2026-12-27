@@ -5,9 +5,10 @@ namespace App\Notifications;
 use App\Mail\TicketCommentMail;
 use App\Models\Comment;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
 
-class TicketCommentNotification extends Notification
+class TicketCommentNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
@@ -18,7 +19,7 @@ class TicketCommentNotification extends Notification
 
     public function via(object $notifiable): array
     {
-        return ['database', 'mail'];
+        return ['database'];
     }
 
     public function toMail(object $notifiable): TicketCommentMail

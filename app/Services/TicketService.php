@@ -3,16 +3,19 @@
 namespace App\Services;
 
 use App\Enums\TicketStatus;
-use App\Models\User;
 use App\Models\Ticket;
 use App\Notifications\TicketAssignedNotification;
+use Illuminate\Http\Request;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class TicketService
 {
-    public function create(User $user, array $data): Ticket
+    public function create(Request $request, array $data): Ticket
     {
+        $user = $request->user();
+
         $data['created_by'] = $user->id;
+
         $data['status'] = TicketStatus::OPEN;
 
         $ticket = Ticket::create($data);
@@ -34,9 +37,7 @@ class TicketService
 
         if ($ticket->assigned_to && $ticket->assigned_to !== $previousAssignee)
         {
-            $ticket->assignee->notify(
-                new TicketAssignedNotification($ticket)
-            );
+            $ticket->assignee->notify(new TicketAssignedNotification($ticket));
         }
 
         return $ticket;
@@ -54,8 +55,10 @@ class TicketService
         $ticket->delete();
     }
 
-    public function getVisibleTo(User $user, array $filters = []): LengthAwarePaginator
+    public function getVisibleTo(Request $request, array $filters = []): LengthAwarePaginator
     {
+        $user = $request->user();
+
         $query = Ticket::query()->with(['project', 'creator', 'assignee']);
 
         if (! $user->isAdmin()) {
@@ -81,6 +84,43 @@ class TicketService
         }
 
         if (! empty($filters['search'])) {
+            $query->where('title', 'like', '%' . $filters['search'] . '%');
+        }
+
+        return $query->latest()->paginate(10);
+    }
+
+    public function getMyTickets(Request $request, array $filters = []): LengthAwarePaginator
+    {
+        $user = $request->user();
+
+        $query = Ticket::query()->with(['project', 'creator', 'assignee']);
+
+        if ($user->isAdmin() || $user->isManager()) {
+            $query->where('created_by', $user->id);
+        } 
+        
+        else {
+            $query->where('assigned_to', $user->id);
+        }
+
+        if (!empty($filters['project'])) {
+            $query->where('project_id', $filters['project']);
+        }
+
+        if (!empty($filters['status'])) {
+            $query->where('status', $filters['status']);
+        }
+
+        if (!empty($filters['priority'])) {
+            $query->where('priority', $filters['priority']);
+        }
+
+        if (!empty($filters['assignee'])) {
+            $query->where('assigned_to', $filters['assignee']);
+        }
+
+        if (!empty($filters['search'])) {
             $query->where('title', 'like', '%' . $filters['search'] . '%');
         }
 

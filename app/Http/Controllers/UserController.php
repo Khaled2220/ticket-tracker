@@ -23,12 +23,22 @@ class UserController extends Controller
         return view('users.index', compact('users'));
     }
 
+    public function create(): View
+    {
+        return view('users.create');
+    }
+
     public function store(StoreUserRequest $request): RedirectResponse
     {
         $this->userService->create($request->validated());
 
         return redirect()->route('users.index')
             ->with('success', 'User created successfully.');
+    }
+
+    public function edit(User $user): View
+    {
+        return view('users.edit',compact('user'));
     }
 
     public function update(UpdateUserRequest $request, User $user): RedirectResponse

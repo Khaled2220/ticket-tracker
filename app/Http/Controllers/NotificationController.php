@@ -16,14 +16,14 @@ class NotificationController extends Controller
 
     public function index(Request $request): View
     {
-        $notifications = $this->notificationService->getUserNotifications($request->user());
+        $notifications = $this->notificationService->getUserNotifications($request);
 
         return view('notifications.index', compact('notifications'));
     }
 
     public function markAsRead(Request $request, string $notificationId): RedirectResponse
     {
-        $this->notificationService->markAsRead($request->user(), $notificationId);
+        $this->notificationService->markAsRead($request, $notificationId);
 
         return back();
     }

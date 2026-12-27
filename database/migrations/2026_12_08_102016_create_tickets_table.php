@@ -17,9 +17,9 @@ return new class extends Migration
 
             $table->string('title');
             $table->text('description');
-            $table->string('category');
-            $table->string('priority');
-            $table->string('status')->default('open');
+            $table->enum('category', ['bug', 'feature', 'support']);
+            $table->enum('priority',['low', 'medium', 'high', 'urgent']);
+            $table->enum('status',['open', 'in_progress', 'resolved', 'closed'])->default('open');
             $table->date('due_date')->nullable();
 
             $table->foreignId('created_by')

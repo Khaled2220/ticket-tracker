@@ -17,7 +17,7 @@ class StoreProjectRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * Get the validation rules that apply to t he request.
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */

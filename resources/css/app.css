@@ -1,16 +1,25 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-@layer components {
-    .btn-save {
-        @apply bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded;
-    }
+@import 'bootstrap/dist/css/bootstrap.min.css';
 
-    .btn-delete {
-        @apply bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded;
-    }
+.btn-save {
+    background-color: #198754;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 5px;
+    border: none;
+}
 
-    .btn-edit {
-        @apply bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-4 py-2 rounded;
-    }
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 5px;
+    border: none;
+}
+
+.btn-edit {
+    background-color: #ffc107;
+    color: #212529;
+    padding: 8px 16px;
+    border-radius: 5px;
+    border: none;
 }

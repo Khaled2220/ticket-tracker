@@ -5,23 +5,14 @@ namespace App\Services;
 use App\Models\User;
 use App\Models\Project;
 use Illuminate\Support\Collection;
+use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
 class ProjectService
 {
-    public function create(array $data): Project
-    {
-        return Project::create($data);
-    }
-
     public function store(array $data): Project
     {
         return Project::create($data);
-    }
-
-    public function edit(Project $project): Project
-    {
-         return $project;
     }
 
     public function update(Project $project, array $data): Project
@@ -42,15 +33,19 @@ class ProjectService
         $project->delete();
     }
 
-    public function getVisibleTo(User $user): Collection
+    public function getVisibleTo(Request $request): Collection
     {   
+        $user = $request->user();
+
         return $this->visibleProjectsQuery($user)
             ->latest()
             ->get();
     }
 
-    public function getForTicketForm(User $user): Collection
+    public function getForTicketForm(Request $request): Collection
     {
+        $user = $request->user();
+        
         return $this->visibleProjectsQuery($user)
             ->with(['users' => fn ($query) => $query->where('role', 'user'),])
             ->latest()

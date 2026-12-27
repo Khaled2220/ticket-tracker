@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
     {
         User::firstOrCreate(
             ['email' => config('seeding.admin_email')],
+
             [
                 'name' => 'Admin',
                 'password' => Hash::make(config('seeding.admin_password')),
@@ -21,6 +22,7 @@ class DatabaseSeeder extends Seeder
 
         User::firstOrCreate(
             ['email' => config('seeding.user_email')],
+            
             [
                 'name' => 'User',
                 'password' => Hash::make(config('seeding.user_password')),

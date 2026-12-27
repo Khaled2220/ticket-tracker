@@ -4,87 +4,87 @@
 
 @section('content')
 
-    <div class="bg-white shadow">
-        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Projects
-            </h2>
+    <div class="container-fluid">
 
+        <div class="d-flex justify-content-between align-items-center mb-4">
             @can('create', App\Models\Project::class)
-                <a href="{{ route('projects.create') }}" class="btn-save">
+                <a href="{{ route('projects.create') }}" class="btn-save text-decoration-none">
                     Add Project
                 </a>
             @endcan
         </div>
-    </div>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+        @include('components.alert-success')
 
-            @include('components.alert-success')
-            @include('components.validation-errors')
-            
-            
-            <div class="bg-white rounded shadow">
-                <div class="p-6">
-                    <h3 class="text-lg font-semibold mb-4">Projects List</h3>
+        @include('components.validation-errors')
 
-                    @forelse ($projects as $project)
-                        <div class="border-b py-5 last:border-0">
-                            <div class="flex justify-between items-start">
+        <div class="card shadow-sm border-0">
 
-                                <div>
-                                    <h4 class="font-semibold text-lg">
+            <div class="card-body p-4">
+
+                <h3 class="h5 fw-semibold mb-4">All Projects</h3>
+
+                @forelse ($projects as $project)
+
+                    <div class="border-bottom py-4">
+
+                        <div class="d-flex flex-column flex-lg-row justify-content-between gap-3">
+
+                            <div class="flex-grow-1">
+
+                                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+
+                                    <h4 class="h5 fw-semibold mb-0">
                                         {{ $project->name }}
-
-                                        @can('view', $project)
-                                            <a href="{{ route('projects.members', $project) }}" class="btn-save">
-                                                Open
-                                            </a>
-                                        @endcan
                                     </h4>
-
-                                    <p class="text-gray-600 mt-1">
-                                        {{ $project->description ?: 'No description' }}
-                                    </p>
                                 </div>
 
-                                <div class="flex items-center gap-3">
+                                <p class="text-secondary mb-0">
+                                    {{ $project->description ?: 'No description' }}
+                                </p>
 
-                                    @can('update', $project)
-                                        <a href="{{ route('projects.edit', $project) }}" class="btn-edit">
-                                            Edit
-                                        </a>
-
-                                        <a href="{{ route('projects.members', $project) }}" class="inline-block bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
-                                            Manage Members
-                                        </a>
-                                    @endcan
-
-                                    @can('delete', $project)
-                                        <form method="POST" action="{{ route('projects.destroy', $project) }}" onsubmit="return confirm('Are you sure you want to delete this project?')">
-                                            @csrf
-                                            @method('DELETE')
-
-                                            <button type="submit" class="btn-delete">
-                                                Delete
-                                            </button>
-                                        </form>
-                                    @endcan
-
-                                </div>
                             </div>
 
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+
+                                @can('update', $project)
+
+                                    <a href="{{ route('projects.edit', $project) }}" class="btn-edit text-decoration-none">
+                                        Edit
+                                    </a>
+
+                                    <a href="{{ route('projects.members', $project) }}" class="btn-save text-decoration-none">
+                                        Manage Members
+                                    </a>
+
+                                @endcan
+
+                                @can('delete', $project)
+
+                                    <form method="POST" action="{{ route('projects.destroy', $project) }}" onsubmit="return confirm('Are you sure you want to delete this project?')">
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit" class="btn-delete">
+                                            Delete
+                                        </button>
+
+                                    </form>
+                                @endcan
+
+                            </div>
                         </div>
-                    @empty
-                        <p class="text-gray-500">No projects found.</p>
-                    @endforelse
+                    </div>
 
-                </div>
+                @empty
+
+                    <div class="alert alert-secondary mb-0">
+                        No projects found.
+                    </div>
+                @endforelse
+
             </div>
-
         </div>
     </div>
 
 @endsection
-

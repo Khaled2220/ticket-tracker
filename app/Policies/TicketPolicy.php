@@ -2,7 +2,6 @@
 
 namespace App\Policies;
 
-
 use App\Enums\TicketStatus;
 use App\Models\Project;
 use App\Models\Ticket;
@@ -32,8 +31,7 @@ class TicketPolicy
     public function create(User $user, ?int $projectId = null): bool
     {
         return $user->isAdmin() || ( $user->isManager() && ( 
-            $projectId === null ? $user->projects()->exists()
-                : $user->projects()->whereKey($projectId)->exists())
+            $projectId === null ? $user->projects()->exists() : $user->projects()->whereKey($projectId)->exists())
         );
     }
 
@@ -61,15 +59,15 @@ class TicketPolicy
 
     public function updateStatus(User $user, Ticket $ticket): bool
     {
+        $isProjectMember = $ticket->project->users()
+            ->where('users.id', $user->id)
+            ->exists();
+
         if ($ticket->status === TicketStatus::CLOSED) {
-            return $ticket->status === TicketStatus::CLOSED && ($user->isAdmin() || ($user->isManager() && $ticket->project->users()
-                ->where('users.id', $user->id)
-                ->exists()));
+            return $user->isAdmin() || ($user->isManager() && $isProjectMember);
         }
 
-        return $user->isAdmin() || ($user->isManager() && $ticket->project->users()
-            ->where('users.id', $user->id)
-            ->exists())
-            || ($user->isUser() && $ticket->assigned_to === $user->id);
+        return $user->isAdmin() || ($user->isManager() && $isProjectMember) || ($user->isUser() && $isProjectMember && $ticket->assigned_to === $user->id);
     }
 }     
+ 

@@ -2,12 +2,16 @@
 
 namespace App\Services;
 
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Http\Request;
 use App\Models\User;
 
 class NotificationService
 {
-    public function getUserNotifications(User $user)
+    public function getUserNotifications(Request $request): LengthAwarePaginator
     {
+        $user = $request->user();
+        
         return $user->notifications()
             ->latest()
             ->paginate(10);

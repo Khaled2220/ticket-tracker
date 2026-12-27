@@ -4,28 +4,38 @@
 
 @section('content')
 
-    <div class="bg-white shadow">
-        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+    <div class="container-fluid">
+
+        <div class="mb-4">
+            <h2 class="fw-semibold mb-0">
                 Edit Ticket
             </h2>
         </div>
-    </div>
 
-    <div class="py-6">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            @include('components.alert-success')
+        @include('components.alert-success')
+        @include('components.validation-errors')
 
-            <div class="bg-white shadow-sm rounded-lg p-6">
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body p-4">
+
                 <form method="POST" action="{{ route('tickets.update', $ticket) }}">
                     @csrf
                     @method('PUT')
 
                     @include('tickets.form-fields')
 
-                    <button type="submit" class="btn-save">Save Changes</button>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
 
-                    <a href="{{ route('tickets.index') }} "class="inline-block bg-[#000080] hover:bg-[#000066] text-white px-4 py-2 rounded-md">Cancel</a>
+                        <button type="submit" class="btn-save">
+                            Save 
+                        </button>
+
+                        <a href="{{ route('tickets.index') }}" class="btn-edit text-decoration-none">
+                            Back
+                        </a>
+
+                    </div>
                 </form>
             </div>
         </div>

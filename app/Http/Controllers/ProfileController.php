@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileDeletionRequest;
 use App\Http\Requests\ProfileUpdateRequest;
-use App\Services\AuthService;
 use App\Services\ProfileService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,7 +12,7 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
-    public function __construct(private ProfileService $profileService,private AuthService $authService) 
+    public function __construct(private ProfileService $profileService) 
     {
         //
     }
@@ -23,7 +22,7 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): View
     {
-        return view('profile.edit', ['user' => $request->user(),]);
+        return view('profile.edit', ['user' => $this->profileService->getCurrentUser($request),]);
     }
 
     /**
@@ -31,7 +30,7 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $this->profileService->update($request->user(), $request->validated());
+        $this->profileService->update($request, $request->validated());
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
@@ -41,11 +40,7 @@ class ProfileController extends Controller
      */
     public function destroy(ProfileDeletionRequest $request): RedirectResponse
     {
-        $user = $request->user();
-
-        $this->profileService->delete($user);
-
-        $this->authService->logoutWeb($request);
+        $this->profileService->delete($request);
 
         return Redirect::to('/');
     }

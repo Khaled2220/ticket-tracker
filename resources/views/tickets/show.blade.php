@@ -4,146 +4,181 @@
 
 @section('content')
 
-    <div class="bg-white shadow">
-        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+    <div class="container-fluid">
+
+        <div class="mb-4">
+            <h2 class="fw-semibold mb-0">
                 Ticket Details
             </h2>
         </div>
-    </div>
 
-    <div class="py-8">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+        @include('components.alert-success')
+        @include('components.validation-errors')
 
-            @include('components.alert-success')
+        <div class="card shadow-sm border-0 mb-4">
 
-            <div class="bg-white p-6 shadow-sm rounded-lg space-y-4">
+            <div class="card-body p-4">
 
-                <div class="flex justify-between items-center">
-                    <h3 class="text-xl font-semibold text-gray-800">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+
+                    <h3 class="h4 fw-semibold mb-0">
                         {{ $ticket->title }}
                     </h3>
 
-                    <span class="px-3 py-1 rounded bg-gray-100 text-gray-700">
+                    <span class="badge bg-secondary fs-6">
                         {{ str($ticket->status->value)->replace('_', ' ')->title() }}
                     </span>
+
                 </div>
 
-                <p class="text-gray-600">
+                <p class="text-secondary mb-4">
                     {{ $ticket->description }}
                 </p>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t pt-4">
-                    <div>
-                        <span class="font-semibold">Project:</span>
+                <hr>
+
+                <div class="row g-3">
+
+                    <div class="col-12 col-md-6">
+                        <span class="fw-semibold">Project:</span>
                         {{ $ticket->project->name }}
                     </div>
 
-                    <div>
-                        <span class="font-semibold">Category:</span>
+                    <div class="col-12 col-md-6">
+                        <span class="fw-semibold">Category:</span>
                         {{ ucfirst($ticket->category->value) }}
                     </div>
 
-                    <div>
-                        <span class="font-semibold">Priority:</span>
+                    <div class="col-12 col-md-6">
+                        <span class="fw-semibold">Priority:</span>
                         {{ ucfirst($ticket->priority->value) }}
                     </div>
 
-                    <div>
-                        <span class="font-semibold">Due Date:</span>
+                    <div class="col-12 col-md-6">
+                        <span class="fw-semibold">Due Date:</span>
                         {{ $ticket->due_date?->format('Y-m-d') ?? 'Not specified' }}
                     </div>
 
-                    <div>
-                        <span class="font-semibold">Created By:</span>
+                    <div class="col-12 col-md-6">
+                        <span class="fw-semibold">Created By:</span>
                         {{ $ticket->creator->name }}
                     </div>
 
-                    <div>
-                        <span class="font-semibold">Assigned To:</span>
+                    <div class="col-12 col-md-6">
+                        <span class="fw-semibold">Assigned To:</span>
                         {{ $ticket->assignee?->name ?? 'Unassigned' }}
                     </div>
+
                 </div>
 
-                
                 @if ($ticket->status->value === 'closed')
-                    <p class="text-yellow-700">
+                    <div class="alert alert-warning mt-4 mb-0">
                         This ticket is closed and read-only until reopened.
-                    </p>
+                    </div>
                 @endif
-                
 
-                <a href="{{ route('tickets.index') }}" class="inline-block text-gray-700 hover:underline">
-                    Back to Tickets
-                </a>
+                <div class="mt-4">
+                    <a href="{{ route('tickets.index') }}" class="btn-edit text-decoration-none">
+                        Back to Tickets
+                    </a>
+                </div>
+
             </div>
 
-            <div class="bg-white p-6 shadow-sm rounded-lg space-y-4">
-                <h3 class="text-lg font-semibold text-gray-800">
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4">
+
+            <div class="card-body p-4">
+
+                <h3 class="h5 fw-semibold mb-4">
                     Comments
                 </h3>
 
                 @can('create', [App\Models\Comment::class, $ticket])
-                    <form method="POST" action="{{ route('comments.store', $ticket) }}" class="space-y-3">
+
+                    <form method="POST" action="{{ route('comments.store', $ticket) }}" class="mb-4">
+
                         @csrf
 
-                        <div>
-                            <x-input-label for="body" value="Add Comment" />
+                        <div class="mb-3">
 
-                            <textarea id="body" name="body" rows="3" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>{{ old('body') }}</textarea>
+                            <label for="body" class="form-label">
+                                Add Comment
+                            </label>
 
-                            <x-input-error :messages="$errors->get('body')" class="mt-2" />
+                            <textarea id="body" name="body" rows="3" class="form-control @error('body') is-invalid @enderror" required>{{ old('body') }}</textarea>
+
+                            @error('body')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                            @enderror
+
                         </div>
 
-                        <x-primary-button>
+                        <button type="submit" class="btn-save">
                             Add Comment
-                        </x-primary-button>
+                        </button>
+
                     </form>
+                    <hr>
+
                 @endcan
 
-                <div class="space-y-4">
-                    @forelse ($ticket->comments as $comment)
-                        <div class="border rounded-lg p-4">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <p class="font-semibold">
-                                        {{ $comment->user->name }}
-                                    </p>
+                <div class="d-flex flex-column gap-3">
 
-                                    <p class="text-sm text-gray-500">
-                                        {{ $comment->created_at->format('Y-m-d H:i') }}
-                                    </p>
-                                </div>
+                    @forelse ($ticket->comments as $comment)
+
+                        <div class="border rounded p-3">
+
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+
+                                <p class="fw-semibold mb-0">
+                                    {{ $comment->user->name }}
+                                </p>
+
+                                <p class="small text-secondary mb-0">
+                                    {{ $comment->created_at->format('Y-m-d H:i') }}
+                                </p>
 
                                 @can('delete', $comment)
+
                                     <form method="POST" action="{{ route('comments.destroy', $comment) }}" onsubmit="return confirm('Delete this comment?');">
                                         @csrf
                                         @method('DELETE')
 
-                                        <button type="submit"
-                                            class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded">
+                                        <button type="submit" class="btn-delete">
                                             Delete
                                         </button>
+
                                     </form>
+
                                 @endcan
+
                             </div>
 
-                            <p class="mt-3 text-gray-700">
+                            <p class="mt-3 mb-0">
                                 {{ $comment->body }}
                             </p>
+
                         </div>
+
                     @empty
-                        <p class="text-gray-500">
+
+                        <p class="text-secondary mb-0">
                             No comments yet.
                         </p>
+
                     @endforelse
+
                 </div>
             </div>
-
-            <a href="{{ route('tickets.index') }}" class="inline-block bg-[#000080] hover:bg-[#000066] text-white px-4 py-2 rounded-md">
-                Back to Tickets
-            </a>
         </div>
+
+        <a href="{{ route('tickets.index') }}" class="btn-edit text-decoration-none">
+            Back 
+        </a>
     </div>
 
 @endsection

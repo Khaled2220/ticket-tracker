@@ -7,8 +7,8 @@ use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
 use App\Models\Project;
 use App\Services\ProjectService;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class ProjectController extends Controller
@@ -20,7 +20,7 @@ class ProjectController extends Controller
 
     public function index(Request $request): View
     {
-        $projects = $this->projectService->getVisibleTo($request->user());
+        $projects = $this->projectService->getVisibleTo($request);
 
         return view('projects.index', compact('projects'));
     }
@@ -38,10 +38,8 @@ class ProjectController extends Controller
             ->with('success', 'Project created successfully.');
     }
 
-    public function edit(Request $request, Project $project): View
+    public function edit(Project $project): View
     {
-        $project = $this->projectService->edit($project);
-
         return view('projects.edit', compact('project'));
     }
 
